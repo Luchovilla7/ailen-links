@@ -710,7 +710,7 @@
       s.src = 'https://cdn.whop.com/elements/amber/elements.js';
       s.setAttribute('data-whop-elements', '');
       s.onload = () => {
-        const checkout = window.WhopElements().checkout.create({ plan: CONFIG.whopPlan });
+        const checkout = window.WhopElements().checkout.create({ plan: CONFIG.whopPlan, locale: 'es' });
         checkout.create('checkout').mount('#whop-checkout');
       };
       s.onerror = () => {
