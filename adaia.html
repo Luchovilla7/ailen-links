@@ -86,6 +86,10 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(11, 11, 11, 0.26); }
     .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
     .btn-ghost:hover { border-color: var(--text); transform: translateY(-2px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn.is-pulse { animation: cta-pulse 1.4s var(--ease) 0.6s 2; }
+      @keyframes cta-pulse { from { box-shadow: 0 0 0 0 rgba(11, 11, 11, 0.35); } to { box-shadow: 0 0 0 16px rgba(11, 11, 11, 0); } }
+    }
     .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* ---------- medios con recuadro de reserva ---------- */
@@ -146,6 +150,13 @@
     .gallery figcaption { font-size: 14px; color: var(--muted); }
     .gallery .media { transition: transform 0.4s var(--ease), border-color 0.3s; }
     .gallery figure:hover .media { transform: translateY(-4px); border-color: var(--line-2); }
+    /* botón de play: los ejemplos no se reproducen solos, arrancan con sonido al tocarlo */
+    .play-btn { position: absolute; z-index: 2; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 1px solid rgba(251, 249, 245, 0.6); background: rgba(11, 11, 11, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fbf9f5; display: grid; place-items: center; font-size: 24px; cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); transition: transform 0.35s var(--ease), background 0.3s, opacity 0.3s; }
+    .play-btn i { margin-left: 3px; }
+    .play-btn:hover { transform: scale(1.08); background: #0b0b0b; }
+    .play-btn:focus-visible { outline: 2px solid #fbf9f5; outline-offset: 3px; }
+    .media.is-playing .play-btn { opacity: 0; transform: scale(0.85); pointer-events: none; }
+    .media > video.gone ~ .play-btn { display: none; }
 
     /* ---------- manifiesto ---------- */
     /* bloque invertido: negro con texto crema */
@@ -365,6 +376,7 @@
       .hero-visual img { position: static; height: auto; }
       .gallery-head { align-items: flex-start; flex-direction: column; }
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .play-btn { width: 52px; height: 52px; margin: -26px 0 0 -26px; font-size: 20px; }
       .manifesto .cols { grid-template-columns: 1fr; gap: 20px; }
       .bento { grid-template-columns: 1fr; grid-template-areas: "avatar" "prompts" "video" "real" "tools" "boveda" "ahorro"; }
       .a-avatar, .a-video { min-height: 0; aspect-ratio: 9 / 13; }
@@ -386,7 +398,7 @@
       <a class="brand" href="#top" aria-label="ADAIA, inicio">
         <img src="assets/img/adaia/adaia-wordmark.png" alt="ADAIA" width="1181" height="285" />
       </a>
-      <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span></a>
+      <a class="btn btn-primary js-to-price" href="#precio"><span>Acceder ahora</span></a>
     </div>
   </header>
 
@@ -404,7 +416,7 @@
           <p class="hero-claim"><span>IA que parece real.</span> <em>Sin suscripciones caras.</em></p>
           <p class="hero-sub">Creá tu propio influencer o avatar hiperrealista y generá imágenes y videos de calidad con herramientas estúpidamente baratas. Sin experiencia previa.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-primary js-to-price" href="#precio"><span>Acceder ahora</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
             <a class="btn btn-ghost" href="#ejemplos"><i class="ph ph-play" aria-hidden="true"></i> Ver ejemplos</a>
           </div>
         </div>
@@ -425,10 +437,10 @@
           </div>
         </div>
         <div class="gallery" aria-label="Galería de ejemplos">
-          <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" poster="media/posters/ejemplo-1.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 1 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Ejemplo 1</figcaption></figure>
-          <figure class="reveal" style="--i:1"><div class="media v916"><video src="media/ejemplo-2.mp4" poster="media/posters/ejemplo-2.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 2 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-2.mp4</code></div></div><figcaption>Ejemplo 2</figcaption></figure>
-          <figure class="reveal" style="--i:2"><div class="media v916"><video src="media/ejemplo-3.mp4" poster="media/posters/ejemplo-3.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 3 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-3.mp4</code></div></div><figcaption>Ejemplo 3</figcaption></figure>
-          <figure class="reveal" style="--i:3"><div class="media v916"><video src="media/ejemplo-4.mp4" poster="media/posters/ejemplo-4.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 4 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-4.mp4</code></div></div><figcaption>Ejemplo 4</figcaption></figure>
+          <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" poster="media/posters/ejemplo-1.jpg" playsinline preload="metadata" data-manual aria-label="Ejemplo 1 de video hecho con IA"></video><button class="play-btn" type="button" aria-label="Reproducir el ejemplo 1 con sonido"><i class="ph-fill ph-play" aria-hidden="true"></i></button><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Ejemplo 1</figcaption></figure>
+          <figure class="reveal" style="--i:1"><div class="media v916"><video src="media/ejemplo-2.mp4" poster="media/posters/ejemplo-2.jpg" playsinline preload="metadata" data-manual aria-label="Ejemplo 2 de video hecho con IA"></video><button class="play-btn" type="button" aria-label="Reproducir el ejemplo 2 con sonido"><i class="ph-fill ph-play" aria-hidden="true"></i></button><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-2.mp4</code></div></div><figcaption>Ejemplo 2</figcaption></figure>
+          <figure class="reveal" style="--i:2"><div class="media v916"><video src="media/ejemplo-3.mp4" poster="media/posters/ejemplo-3.jpg" playsinline preload="metadata" data-manual aria-label="Ejemplo 3 de video hecho con IA"></video><button class="play-btn" type="button" aria-label="Reproducir el ejemplo 3 con sonido"><i class="ph-fill ph-play" aria-hidden="true"></i></button><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-3.mp4</code></div></div><figcaption>Ejemplo 3</figcaption></figure>
+          <figure class="reveal" style="--i:3"><div class="media v916"><video src="media/ejemplo-4.mp4" poster="media/posters/ejemplo-4.jpg" playsinline preload="metadata" data-manual aria-label="Ejemplo 4 de video hecho con IA"></video><button class="play-btn" type="button" aria-label="Reproducir el ejemplo 4 con sonido"><i class="ph-fill ph-play" aria-hidden="true"></i></button><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-4.mp4</code></div></div><figcaption>Ejemplo 4</figcaption></figure>
         </div>
       </div>
     </section>
@@ -545,7 +557,7 @@
               <span>Hasta el 25 de diciembre. Termina en</span>
               <b class="js-timer">--:--:--</b>
             </div>
-            <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span></a>
+            <a class="btn btn-primary js-checkout" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span></a>
             <p class="price-meta js-after">Después del lanzamiento vuelve a US$97.</p>
           </div>
           <div class="price-incl">
@@ -600,7 +612,7 @@
         <img class="closing-mark reveal" src="assets/img/adaia/adaia-isotipo.png" alt="" width="200" height="200" />
         <h2 class="reveal">Basta de suscripciones caras.</h2>
         <p class="reveal" style="--i:1">Creá un influencer o avatar que parezca real, con herramientas baratísimas.</p>
-        <a class="btn btn-primary js-buy reveal" style="--i:2" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-primary js-to-price reveal" style="--i:2" href="#precio"><span>Acceder ahora</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
     </section>
   </main>
@@ -645,7 +657,7 @@
 
   <div class="buybar" id="buybar" aria-hidden="true">
     <span><b class="js-price">US$47</b><br class="js-bar-sub" />Acceso de por vida</span>
-    <a class="btn btn-primary js-buy" href="#precio" tabindex="-1"><span>Entrar por <span class="js-price">US$47</span></span></a>
+    <a class="btn btn-primary js-to-price" href="#precio" tabindex="-1"><span>Acceder ahora</span></a>
   </div>
 
   <script>
@@ -737,7 +749,25 @@
       setTimeout(() => { if (!checkoutEl.classList.contains('open')) checkoutEl.hidden = true; }, reduceMotion ? 0 : 500);
       if (lastFocus) lastFocus.focus({ preventScroll: true });
     }
-    $$('.js-buy').forEach((a) => a.addEventListener('click', openCheckout));
+    $$('.js-checkout').forEach((a) => a.addEventListener('click', openCheckout));
+
+    // Los demás CTA llevan con scroll suave hasta el CTA definitivo de la tarjeta de precio.
+    const finalCta = document.querySelector('.js-checkout');
+    const priceMain = finalCta.closest('.price-main');
+    $$('.js-to-price').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const nav = document.querySelector('.nav').offsetHeight;
+      const space = window.innerHeight - nav;
+      const box = priceMain.getBoundingClientRect();
+      // Si la columna del precio entra completa, la centra; si no, la apoya en el borde de abajo
+      // para que se vean juntos el precio, el contador y el botón.
+      const offset = box.height + 32 <= space ? (space - box.height) / 2 : space - box.height - 16;
+      const top = window.scrollY + box.top - nav - offset;
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      finalCta.classList.remove('is-pulse');
+      void finalCta.offsetWidth; // reinicia la animación del pulso
+      finalCta.classList.add('is-pulse');
+    }));
     checkoutEl.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeCheckout(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && checkoutEl.classList.contains('open')) closeCheckout(); });
 
@@ -747,8 +777,28 @@
       img.addEventListener('error', fail);
       if (img.complete && !img.naturalWidth) fail();
     });
-    const videos = $$('.media > video');
-    videos.forEach((v) => v.addEventListener('error', () => v.classList.add('gone')));
+    $$('.media > video').forEach((v) => v.addEventListener('error', () => v.classList.add('gone')));
+    const videos = $$('.media > video:not([data-manual])');
+
+    // Galería de ejemplos: no se reproduce sola; cada video arranca con sonido al tocar play
+    // y se pausa si sale de pantalla o si se reproduce otro.
+    const manual = $$('video[data-manual]');
+    manual.forEach((v) => {
+      const media = v.closest('.media');
+      media.querySelector('.play-btn').addEventListener('click', () => {
+        manual.forEach((o) => { if (o !== v) o.pause(); });
+        v.muted = false;
+        v.controls = true;
+        v.play().catch(() => {});
+      });
+      v.addEventListener('play', () => media.classList.add('is-playing'));
+      v.addEventListener('pause', () => media.classList.remove('is-playing'));
+      v.addEventListener('ended', () => { v.controls = false; v.load(); });
+    });
+    if ('IntersectionObserver' in window) {
+      const mio = new IntersectionObserver((entries) => entries.forEach((e) => { if (!e.isIntersecting) e.target.pause(); }), { threshold: 0.2 });
+      manual.forEach((v) => mio.observe(v));
+    }
 
     // Los videos solo se reproducen cuando se ven (ahorra datos y batería). Con movimiento reducido, no se reproducen solos.
     if ('IntersectionObserver' in window && !reduceMotion) {
