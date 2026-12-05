@@ -441,12 +441,41 @@ button:focus-visible {
     margin-top: 16px;
 }
 
-.premium-link {
-    background: var(--color-surface-alt);
+/* Producto premium: borde degradé (negro → champán → crema) que gira lento */
+@property --premium-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
 }
 
+.premium-link {
+    --premium-bg: var(--color-surface-alt);
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--premium-bg), var(--premium-bg)) padding-box,
+        conic-gradient(from var(--premium-angle), #191919, #b89a64, #f3e7cf, #b89a64, #191919) border-box;
+    animation: premium-border 6s linear infinite;
+}
+
+/* el hover general de las tarjetas pisa el fondo: se vuelve a declarar para no perder el borde */
 .premium-link:hover {
-    background: #E2DAC9;
+    --premium-bg: #E2DAC9;
+    border-color: transparent;
+    background:
+        linear-gradient(var(--premium-bg), var(--premium-bg)) padding-box,
+        conic-gradient(from var(--premium-angle), #191919, #b89a64, #f3e7cf, #b89a64, #191919) border-box;
+}
+
+@keyframes premium-border {
+    to {
+        --premium-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .premium-link {
+        animation: none;
+    }
 }
 
 /* Tarjeta con portada: imagen arriba a todo el ancho y la fila de texto abajo */
