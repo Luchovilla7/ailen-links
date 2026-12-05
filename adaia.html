@@ -326,7 +326,7 @@
       <a class="brand" href="#top" aria-label="ADAIA, inicio">
         <img src="assets/img/adaia/adaia-wordmark.png" alt="ADAIA" width="1181" height="285" />
       </a>
-      <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$27</span></span></a>
+      <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span></a>
     </div>
   </header>
 
@@ -336,7 +336,7 @@
     <section class="hero" id="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <span class="eyebrow js-launch-label">Lanzamiento: hasta el 1 de diciembre</span>
+          <span class="eyebrow js-launch-label">Lanzamiento: hasta el 25 de diciembre</span>
           <h1 class="hero-brand">
             <img src="assets/img/adaia/adaia-wordmark.png" alt="ADAIA" width="1181" height="285" />
             <span class="hero-tagline">Academia digital de avatares<br /> con inteligencia artificial</span>
@@ -344,7 +344,7 @@
           <p class="hero-claim"><span>IA que parece real.</span> <em>Sin suscripciones caras.</em></p>
           <p class="hero-sub">Creá tu propio influencer o avatar hiperrealista y generá imágenes y videos de calidad con herramientas estúpidamente baratas. Sin experiencia previa.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$27</span></span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
             <a class="btn btn-ghost" href="#ejemplos"><i class="ph ph-play" aria-hidden="true"></i> Ver ejemplos</a>
           </div>
         </div>
@@ -474,7 +474,7 @@
             <h2>Acceso de por vida a ADAIA</h2>
             <div class="price-row">
               <span class="price-old">US$<span class="js-old">97</span></span>
-              <span class="price-now"><small>US$</small><span class="js-now">27</span></span>
+              <span class="price-now"><small>US$</small><span class="js-now">47</span></span>
             </div>
             <p class="price-meta">Pago único. Sin suscripciones ni cuotas mensuales.</p>
             <div class="price-note">
@@ -483,10 +483,10 @@
             </div>
             <div class="countdown" role="timer" aria-live="off">
               <i class="ph ph-timer" aria-hidden="true"></i>
-              <span>Hasta el 1 de diciembre. Termina en</span>
+              <span>Hasta el 25 de diciembre. Termina en</span>
               <b class="js-timer">--:--:--</b>
             </div>
-            <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$27</span></span></a>
+            <a class="btn btn-primary js-buy" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span></a>
             <p class="price-meta js-after">Después del lanzamiento vuelve a US$97.</p>
           </div>
           <div class="price-incl">
@@ -541,7 +541,7 @@
         <img class="closing-mark reveal" src="assets/img/adaia/adaia-isotipo.png" alt="" width="200" height="200" />
         <h2 class="reveal">Basta de suscripciones caras.</h2>
         <p class="reveal" style="--i:1">Creá un influencer o avatar que parezca real, con herramientas baratísimas.</p>
-        <a class="btn btn-primary js-buy reveal" style="--i:2" href="#precio"><span>Entrar por <span class="js-price">US$27</span></span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-primary js-buy reveal" style="--i:2" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
     </section>
   </main>
@@ -555,8 +555,8 @@
   </footer>
 
   <div class="buybar" id="buybar" aria-hidden="true">
-    <span><b class="js-price">US$27</b><br class="js-bar-sub" />Acceso de por vida</span>
-    <a class="btn btn-primary js-buy" href="#precio" tabindex="-1"><span>Entrar por <span class="js-price">US$27</span></span></a>
+    <span><b class="js-price">US$47</b><br class="js-bar-sub" />Acceso de por vida</span>
+    <a class="btn btn-primary js-buy" href="#precio" tabindex="-1"><span>Entrar por <span class="js-price">US$47</span></span></a>
   </div>
 
   <script>
@@ -565,10 +565,10 @@
       // Link de pago (Hotmart, Stripe, Mercado Pago…). Mientras esté vacío, los botones llevan a la sección de precio.
       checkoutUrl: '',
       precioNormal: 97,
-      precioLanzamiento: 27,
+      precioLanzamiento: 47,
       // Fin del precio de lanzamiento (fecha y hora con zona horaria). Pasada esta hora, la página muestra US$97
       // y oculta la cuenta regresiva. Cambiala a la fecha real del lanzamiento.
-      finLanzamiento: '2026-12-01T23:59:59-03:00',
+      finLanzamiento: '2026-12-25T23:59:59-03:00',
     };
     /* ============================================================= */
 
@@ -586,7 +586,7 @@
       $$('.js-old').forEach((el) => { el.textContent = CONFIG.precioNormal; });
       document.getElementById('price-card').classList.toggle('is-ended', !live);
       $$('.js-after').forEach((el) => { el.hidden = !live; });
-      $$('.js-launch-label').forEach((el, i) => { el.textContent = live ? (i === 0 ? 'Lanzamiento: hasta el 1 de diciembre' : 'Precio de lanzamiento') : (i === 0 ? 'Academia digital de avatares con IA' : 'Acceso de por vida'); });
+      $$('.js-launch-label').forEach((el, i) => { el.textContent = live ? (i === 0 ? 'Lanzamiento: hasta el 25 de diciembre' : 'Precio de lanzamiento') : (i === 0 ? 'Academia digital de avatares con IA' : 'Acceso de por vida'); });
       return live;
     }
     function tick() {
