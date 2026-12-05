@@ -24,8 +24,8 @@
       Ejemplos:           media/ejemplo-1.mp4 ... media/ejemplo-4.mp4                (9:16)
       Qué hay adentro:    media/adentro-avatar.jpg (9:16), media/adentro-video.mp4 (9:16),
                           media/adentro-boveda.jpg (horizontal 16:9)
-      La academia:        media/academia-1.jpg y media/academia-2.jpg (capturas de pantalla 16:10),
-                          media/academia-3.jpg (captura del celular 9:16)
+      La academia:        media/academia-1.jpg (captura en computadora),
+                          media/academia-3.jpg (captura del celular)
       Es para vos:        media/para-vos.mp4 (9:16)
   -->
 
@@ -93,6 +93,8 @@
     .media.v916 { aspect-ratio: 9 / 16; }
     .media.v169 { aspect-ratio: 16 / 9; }
     .media.v1610 { aspect-ratio: 16 / 10; }
+    .media.vdesk { aspect-ratio: 1904 / 1004; } /* captura de la academia en computadora */
+    .media.vphone { aspect-ratio: 486 / 924; }  /* captura de la academia en el celular */
     .media > img, .media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
     .media .ph {
       position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 8px; padding: 16px; text-align: center;
@@ -178,7 +180,7 @@
     .a-real { grid-area: real; } .a-tools { grid-area: tools; } .a-boveda { grid-area: boveda; } .a-ahorro { grid-area: ahorro; }
 
     /* ---------- la academia por dentro ---------- */
-    .inside-grid { display: grid; grid-template-columns: 2.2fr 1fr; gap: 18px; align-items: start; }
+    .inside-grid { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 18px; align-items: center; }
     .inside-main { display: grid; gap: 18px; }
     .inside-grid .media { box-shadow: var(--shadow); }
     .inside-side { display: grid; gap: 14px; }
@@ -310,7 +312,7 @@
       .a-avatar, .a-video { min-height: 0; aspect-ratio: 9 / 13; }
       .a-boveda { min-height: 0; aspect-ratio: 16 / 11; }
       .inside-grid { grid-template-columns: 1fr; }
-      .inside-side .media.v916 { max-width: 260px; }
+      .inside-side .media.vphone { max-width: 260px; }
       .fit .wrap { grid-template-columns: 1fr; gap: 40px; }
       .fit .media { max-width: 300px; }
       .price-main, .price-incl { padding: 28px 22px; }
@@ -365,10 +367,10 @@
           </div>
         </div>
         <div class="gallery" aria-label="Galería de ejemplos">
-          <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" muted loop playsinline preload="metadata" aria-label="Avatar hablando a cámara"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Avatar hablando a cámara</figcaption></figure>
-          <figure class="reveal" style="--i:1"><div class="media v916"><video src="media/ejemplo-2.mp4" muted loop playsinline preload="metadata" aria-label="Influencer IA en movimiento"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-2.mp4</code></div></div><figcaption>Influencer IA en movimiento</figcaption></figure>
-          <figure class="reveal" style="--i:2"><div class="media v916"><video src="media/ejemplo-3.mp4" muted loop playsinline preload="metadata" aria-label="Video para Reels"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-3.mp4</code></div></div><figcaption>Video para Reels y TikTok</figcaption></figure>
-          <figure class="reveal" style="--i:3"><div class="media v916"><video src="media/ejemplo-4.mp4" muted loop playsinline preload="metadata" aria-label="Video de estilo de vida"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-4.mp4</code></div></div><figcaption>Escena de estilo de vida</figcaption></figure>
+          <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" poster="media/posters/ejemplo-1.jpg" muted loop playsinline preload="metadata" aria-label="Avatar hablando a cámara"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Avatar hablando a cámara</figcaption></figure>
+          <figure class="reveal" style="--i:1"><div class="media v916"><video src="media/ejemplo-2.mp4" poster="media/posters/ejemplo-2.jpg" muted loop playsinline preload="metadata" aria-label="Influencer IA en movimiento"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-2.mp4</code></div></div><figcaption>Influencer IA en movimiento</figcaption></figure>
+          <figure class="reveal" style="--i:2"><div class="media v916"><video src="media/ejemplo-3.mp4" poster="media/posters/ejemplo-3.jpg" muted loop playsinline preload="metadata" aria-label="Video para Reels"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-3.mp4</code></div></div><figcaption>Video para Reels y TikTok</figcaption></figure>
+          <figure class="reveal" style="--i:3"><div class="media v916"><video src="media/ejemplo-4.mp4" poster="media/posters/ejemplo-4.jpg" muted loop playsinline preload="metadata" aria-label="Video de estilo de vida"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-4.mp4</code></div></div><figcaption>Escena de estilo de vida</figcaption></figure>
         </div>
       </div>
     </section>
@@ -394,7 +396,7 @@
         </div>
         <div class="bento">
           <article class="cell has-media a-avatar reveal">
-            <div class="media"><img src="media/adentro-avatar.jpg" alt="Influencer hiperrealista creada con IA" loading="lazy" /><div class="ph"><i class="ph ph-image"></i><code>media/adentro-avatar.jpg</code></div></div>
+            <div class="media"><img src="media/adentro-avatar.jpg" alt="Avatar hiperrealista creado con IA, con su hoja de personaje" loading="lazy" /><div class="ph"><i class="ph ph-image"></i><code>media/adentro-avatar.jpg</code></div></div>
             <div class="cap"><h3>Tu propio influencer o avatar</h3><p>Hiperrealista y consistente en todas tus fotos y videos.</p></div>
           </article>
           <article class="cell a-prompts reveal" style="--i:1">
@@ -403,7 +405,7 @@
             <p>Prompts probados para lograr resultados hiperrealistas, listos para usar y adaptar.</p>
           </article>
           <article class="cell has-media a-video reveal" style="--i:2">
-            <div class="media"><video src="media/adentro-video.mp4" muted loop playsinline preload="metadata" aria-label="Video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/adentro-video.mp4</code></div></div>
+            <div class="media"><video src="media/adentro-video.mp4" poster="media/posters/adentro-video.jpg" muted loop playsinline preload="metadata" aria-label="Video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/adentro-video.mp4</code></div></div>
             <div class="cap"><h3>Imágenes y videos con IA</h3><p>Generación de calidad, del primer prompt al video final.</p></div>
           </article>
           <article class="cell a-real reveal" style="--i:3">
@@ -438,11 +440,10 @@
         </div>
         <div class="inside-grid">
           <div class="inside-main">
-            <div class="media v1610 reveal"><img src="media/academia-1.jpg" alt="Vista de la academia ADAIA por dentro" loading="lazy" /><div class="ph"><i class="ph ph-browser"></i><code>media/academia-1.jpg</code></div></div>
-            <div class="media v1610 reveal" style="--i:1"><img src="media/academia-2.jpg" alt="Sección de contenidos de la academia" loading="lazy" /><div class="ph"><i class="ph ph-browser"></i><code>media/academia-2.jpg</code></div></div>
+            <div class="media vdesk reveal"><img src="media/academia-1.jpg" alt="Vista de la academia ADAIA por dentro" loading="lazy" /><div class="ph"><i class="ph ph-browser"></i><code>media/academia-1.jpg</code></div></div>
           </div>
           <div class="inside-side reveal" style="--i:2">
-            <div class="media v916"><img src="media/academia-3.jpg" alt="La academia en el celular" loading="lazy" /><div class="ph"><i class="ph ph-device-mobile"></i><code>media/academia-3.jpg</code></div></div>
+            <div class="media vphone"><img src="media/academia-3.jpg" alt="La academia en el celular" loading="lazy" /><div class="ph"><i class="ph ph-device-mobile"></i><code>media/academia-3.jpg</code></div></div>
             <p>También desde el celular, para aprender y crear donde estés.</p>
           </div>
         </div>
@@ -461,7 +462,7 @@
           </ul>
           <p class="fit-note"><strong>Sin experiencia previa.</strong> Se aprende haciendo, paso a paso.</p>
         </div>
-        <div class="media v916 reveal" style="--i:1"><video src="media/para-vos.mp4" muted loop playsinline preload="metadata" aria-label="Video de ejemplo"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/para-vos.mp4</code></div></div>
+        <div class="media v916 reveal" style="--i:1"><video src="media/para-vos.mp4" poster="media/posters/para-vos.jpg" muted loop playsinline preload="metadata" aria-label="Video de ejemplo"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/para-vos.mp4</code></div></div>
       </div>
     </section>
 
