@@ -240,6 +240,42 @@
     footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .footer-logo { height: 16px; width: auto; }
 
+    /* ---------- checkout en popup (Whop) ---------- */
+    .checkout { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; }
+    .checkout[hidden] { display: none; }
+    .checkout-backdrop { position: absolute; inset: 0; background: rgba(11, 11, 11, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.45s var(--ease); }
+    .checkout-panel { position: relative; width: min(100%, 520px); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; background: var(--surface); border-radius: 24px; overflow: hidden; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.35); opacity: 0; transform: translateY(32px) scale(0.96); filter: blur(6px); transition: opacity 0.5s var(--ease), transform 0.65s var(--ease), filter 0.5s var(--ease); }
+    .checkout.open .checkout-backdrop { opacity: 1; }
+    .checkout.open .checkout-panel { opacity: 1; transform: none; filter: none; }
+    .checkout-scroll { overflow-y: auto; overscroll-behavior: contain; }
+    .checkout-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); color: var(--text); font-size: 18px; cursor: pointer; transition: transform 0.25s var(--ease); }
+    .checkout-close:hover { transform: rotate(90deg); }
+    .checkout-cover { overflow: hidden; background: #ffffff; border-bottom: 1px solid var(--line); }
+    .checkout-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transform: scale(1.08); transition: transform 1.2s var(--ease) 0.1s; }
+    .checkout.open .checkout-cover img { transform: none; }
+    .checkout-body { padding: 24px 28px 28px; display: grid; gap: 14px; }
+    .checkout-body > * { opacity: 0; transform: translateY(12px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(var(--d, 0) * 80ms + 250ms); }
+    .checkout-body > :nth-child(2) { --d: 1; }
+    .checkout-body > :nth-child(3) { --d: 2; }
+    .checkout-body > :nth-child(4) { --d: 3; }
+    .checkout-body > :nth-child(5) { --d: 4; }
+    .checkout.open .checkout-body > * { opacity: 1; transform: none; }
+    .checkout-body h2 { font-size: clamp(24px, 3vw, 30px); }
+    .checkout-price { display: flex; align-items: baseline; gap: 10px; }
+    .checkout-price .price-old { font-size: 18px; }
+    .checkout-price b { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .checkout.is-ended .price-old { display: none; }
+    .checkout-embed { position: relative; min-height: 360px; }
+    .checkout-loading { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; color: var(--muted); font-size: 14px; text-align: center; }
+    .checkout-loading.is-gone { display: none; }
+    .spinner { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--text); animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .checkout-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    html.no-scroll { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .checkout-backdrop, .checkout-panel, .checkout-cover img, .checkout-body > * { transition: none; }
+    }
+
     /* ---------- barra de compra en el celular ---------- */
     .buybar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 18px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line-2); box-shadow: var(--shadow); transform: translateY(140%); transition: transform 0.4s var(--ease); }
     .buybar.show { transform: none; }
@@ -290,6 +326,10 @@
       .faq .wrap { grid-template-columns: 1fr; gap: 32px; }
     }
     @media (max-width: 767px) {
+      /* en el celular el checkout se abre como una hoja desde abajo */
+      .checkout { padding: 0; place-items: end center; }
+      .checkout-panel { width: 100%; max-height: 92dvh; border-radius: 24px 24px 0 0; transform: translateY(100%); filter: none; }
+      .checkout-body { padding: 20px 18px 28px; }
       body { font-size: 16px; }
       section { padding: 72px 0; }
       .wrap { padding: 0 16px; }
@@ -367,10 +407,10 @@
           </div>
         </div>
         <div class="gallery" aria-label="Galería de ejemplos">
-          <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" poster="media/posters/ejemplo-1.jpg" muted loop playsinline preload="metadata" aria-label="Avatar hablando a cámara"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Avatar hablando a cámara</figcaption></figure>
-          <figure class="reveal" style="--i:1"><div class="media v916"><video src="media/ejemplo-2.mp4" poster="media/posters/ejemplo-2.jpg" muted loop playsinline preload="metadata" aria-label="Influencer IA en movimiento"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-2.mp4</code></div></div><figcaption>Influencer IA en movimiento</figcaption></figure>
-          <figure class="reveal" style="--i:2"><div class="media v916"><video src="media/ejemplo-3.mp4" poster="media/posters/ejemplo-3.jpg" muted loop playsinline preload="metadata" aria-label="Video para Reels"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-3.mp4</code></div></div><figcaption>Video para Reels y TikTok</figcaption></figure>
-          <figure class="reveal" style="--i:3"><div class="media v916"><video src="media/ejemplo-4.mp4" poster="media/posters/ejemplo-4.jpg" muted loop playsinline preload="metadata" aria-label="Video de estilo de vida"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-4.mp4</code></div></div><figcaption>Escena de estilo de vida</figcaption></figure>
+          <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" poster="media/posters/ejemplo-1.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 1 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Ejemplo 1</figcaption></figure>
+          <figure class="reveal" style="--i:1"><div class="media v916"><video src="media/ejemplo-2.mp4" poster="media/posters/ejemplo-2.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 2 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-2.mp4</code></div></div><figcaption>Ejemplo 2</figcaption></figure>
+          <figure class="reveal" style="--i:2"><div class="media v916"><video src="media/ejemplo-3.mp4" poster="media/posters/ejemplo-3.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 3 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-3.mp4</code></div></div><figcaption>Ejemplo 3</figcaption></figure>
+          <figure class="reveal" style="--i:3"><div class="media v916"><video src="media/ejemplo-4.mp4" poster="media/posters/ejemplo-4.jpg" muted loop playsinline preload="metadata" aria-label="Ejemplo 4 de video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-4.mp4</code></div></div><figcaption>Ejemplo 4</figcaption></figure>
         </div>
       </div>
     </section>
@@ -555,6 +595,29 @@
     </div>
   </footer>
 
+  <!-- CHECKOUT (popup con el checkout de Whop) -->
+  <div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="checkout-backdrop" data-close></div>
+    <div class="checkout-panel">
+      <button class="checkout-close" type="button" data-close aria-label="Cerrar"><i class="ph ph-x" aria-hidden="true"></i></button>
+      <div class="checkout-scroll">
+        <div class="checkout-cover">
+          <img src="assets/img/adaia/adaia-portada.jpg" alt="ADAIA, Academia Digital de Avatares con Inteligencia Artificial" width="1280" height="720" />
+        </div>
+        <div class="checkout-body">
+          <span class="eyebrow">Pago único · Acceso de por vida</span>
+          <h2 id="checkout-title">Entrá a ADAIA</h2>
+          <div class="checkout-price"><span class="price-old">US$<span class="js-old">97</span></span> <b class="js-price">US$47</b></div>
+          <div class="checkout-embed">
+            <div id="whop-checkout"></div>
+            <div class="checkout-loading" id="checkout-loading"><span class="spinner" aria-hidden="true"></span><span>Cargando el pago seguro…</span></div>
+          </div>
+          <p class="checkout-note"><i class="ph ph-lock-simple" aria-hidden="true"></i> Pago seguro procesado por Whop.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="buybar" id="buybar" aria-hidden="true">
     <span><b class="js-price">US$47</b><br class="js-bar-sub" />Acceso de por vida</span>
     <a class="btn btn-primary js-buy" href="#precio" tabindex="-1"><span>Entrar por <span class="js-price">US$47</span></span></a>
@@ -563,8 +626,8 @@
   <script>
     /* ======================= CONFIGURACIÓN ======================= */
     const CONFIG = {
-      // Link de pago (Hotmart, Stripe, Mercado Pago…). Mientras esté vacío, los botones llevan a la sección de precio.
-      checkoutUrl: '',
+      // Plan de Whop que se cobra en el popup de checkout.
+      whopPlan: 'plan_H4BFnPDmv7u5q',
       precioNormal: 97,
       precioLanzamiento: 47,
       // Fin del precio de lanzamiento (fecha y hora con zona horaria). Pasada esta hora, la página muestra US$97
@@ -586,6 +649,7 @@
       $$('.js-now').forEach((el) => { el.textContent = price; });
       $$('.js-old').forEach((el) => { el.textContent = CONFIG.precioNormal; });
       document.getElementById('price-card').classList.toggle('is-ended', !live);
+      document.getElementById('checkout').classList.toggle('is-ended', !live);
       $$('.js-after').forEach((el) => { el.hidden = !live; });
       $$('.js-launch-label').forEach((el, i) => { el.textContent = live ? (i === 0 ? 'Lanzamiento: hasta el 25 de diciembre' : 'Precio de lanzamiento') : (i === 0 ? 'Academia digital de avatares con IA' : 'Acceso de por vida'); });
       return live;
@@ -600,8 +664,57 @@
     }
     if (applyPrice()) { tick(); const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 
-    // Botones de compra
-    if (CONFIG.checkoutUrl) $$('.js-buy').forEach((a) => { a.href = CONFIG.checkoutUrl; a.rel = 'noopener'; });
+    // Botones de compra: abren el popup con el checkout de Whop.
+    // El script de Whop se carga recién la primera vez que alguien abre el popup.
+    const checkoutEl = document.getElementById('checkout');
+    const loadingEl = document.getElementById('checkout-loading');
+    let lastFocus = null, whopRequested = false;
+    function mountWhop() {
+      if (whopRequested) return;
+      whopRequested = true;
+      // Saca el aviso de "cargando" cuando el checkout de Whop termina de cargar.
+      const mo = new MutationObserver(() => {
+        const frame = document.querySelector('#whop-checkout iframe');
+        if (!frame) return;
+        mo.disconnect();
+        frame.addEventListener('load', () => loadingEl.classList.add('is-gone'), { once: true });
+        setTimeout(() => loadingEl.classList.add('is-gone'), 4000);
+      });
+      mo.observe(document.getElementById('whop-checkout'), { childList: true, subtree: true });
+      const s = document.createElement('script');
+      s.src = 'https://cdn.whop.com/elements/amber/elements.js';
+      s.setAttribute('data-whop-elements', '');
+      s.onload = () => {
+        const checkout = window.WhopElements().checkout.create({ plan: CONFIG.whopPlan });
+        checkout.create('checkout').mount('#whop-checkout');
+      };
+      s.onerror = () => {
+        whopRequested = false;
+        mo.disconnect();
+        loadingEl.lastElementChild.textContent = 'No pudimos cargar el pago. Revisá tu conexión y volvé a intentar.';
+        loadingEl.firstElementChild.hidden = true;
+      };
+      document.head.appendChild(s);
+    }
+    function openCheckout(e) {
+      e.preventDefault();
+      lastFocus = document.activeElement;
+      checkoutEl.hidden = false;
+      checkoutEl.offsetHeight; // aplica el estado inicial antes de animar
+      checkoutEl.classList.add('open');
+      document.documentElement.classList.add('no-scroll');
+      checkoutEl.querySelector('.checkout-close').focus({ preventScroll: true });
+      mountWhop();
+    }
+    function closeCheckout() {
+      checkoutEl.classList.remove('open');
+      document.documentElement.classList.remove('no-scroll');
+      setTimeout(() => { if (!checkoutEl.classList.contains('open')) checkoutEl.hidden = true; }, reduceMotion ? 0 : 500);
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+    $$('.js-buy').forEach((a) => a.addEventListener('click', openCheckout));
+    checkoutEl.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeCheckout(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && checkoutEl.classList.contains('open')) closeCheckout(); });
 
     // Medios: si falta un archivo, queda el recuadro con su nombre.
     $$('.media > img').forEach((img) => {
