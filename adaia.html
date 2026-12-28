@@ -406,9 +406,88 @@
       .buybar { display: flex; }
       footer { padding-bottom: 96px; }
     }
+    /* ================= piezas de la estructura de venta ================= */
+    .topbar { background: #0b0b0b; color: #f4efe6; text-align: center; font-size: 14px; padding: 9px 16px; }
+    .topbar b { font-weight: 700; }
+    .topbar s { color: #8f887c; }
+
+    .sec-title, .hero-title, .closing h2, .quote-strip p, .punch { text-wrap: balance; }
+    .hero { min-height: calc(100svh - 108px); }
+    .hero h1.hero-title { font-size: clamp(38px, min(4.6vw, 8vh), 68px); line-height: 1.02; letter-spacing: -0.035em; }
+    .hero h1.hero-title span { display: block; }
+    .hero h1.hero-title em { font-style: normal; background: linear-gradient(transparent 58%, var(--cream) 58% 92%, transparent 92%); padding: 0 0.06em; }
+    .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; font-weight: 500; }
+    .ticks li { display: flex; gap: 10px; align-items: center; }
+    .ticks i { font-size: 20px; flex: none; }
+    .trust { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; }
+    .trust span { display: inline-flex; align-items: center; gap: 6px; }
+    .stars { letter-spacing: 0.1em; font-size: 14px; }
+
+    .marquee { overflow: hidden; background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 14px 0; white-space: nowrap; }
+    .marquee div { display: inline-flex; gap: 40px; padding-right: 40px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    @media (prefers-reduced-motion: no-preference) {
+      .marquee div { animation: marquee 32s linear infinite; }
+      @keyframes marquee { to { transform: translateX(-100%); } }
+      .hero-copy > :nth-child(6) { --d: 5; }
+    }
+
+    .cards-3, .cards-2 { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .box { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); padding: 28px; display: grid; gap: 10px; align-content: start; }
+    .box h3 { font-size: 22px; line-height: 1.15; }
+    .box p { color: var(--muted); }
+    .box .ico { font-size: 28px; }
+    .box .num { font-size: 14px; font-weight: 700; color: var(--faint); letter-spacing: 0.08em; }
+
+    .learn { margin-top: 18px; }
+    .learn ul, .incl-2 { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+    .learn li { display: flex; gap: 10px; }
+    .learn li i { flex: none; margin-top: 4px; font-size: 18px; }
+
+    /* problema: bloque negro, como el manifiesto actual */
+    .manifesto .sec-title { max-width: 20ch; }
+    .manifesto .sec-title span { color: var(--faint); }
+    .manifesto .box { background: #141414; border-color: #2a2a2a; }
+    .manifesto .box h3 { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #b89a64; }
+    .manifesto .punch { font-size: clamp(20px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; max-width: 34ch; }
+
+    /* testimonios: mismo aspecto que las reseñas de la academia */
+    .quote { margin: 0; border-radius: var(--radius); background: #0b0b0b; color: #f4efe6; padding: 28px; display: grid; gap: 14px; align-content: space-between; }
+    .quote .who { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .quote p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; }
+    .quote-strip { padding: 40px 0; background: var(--bg-2); border-block: 1px solid var(--line); text-align: center; }
+    .quote-strip p { font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; max-width: 32ch; margin: 8px auto; }
+    .quote-strip small { color: var(--muted); font-size: 15px; }
+
+    .step .incl { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+    .step .incl b { display: block; color: var(--text); font-size: 15px; }
+
+    .course { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line-2); }
+    .course:last-child { border-bottom: 1px solid var(--line-2); }
+    .course > span:first-child { font-size: 26px; font-weight: 700; color: var(--faint); }
+    .course h3 { font-size: 22px; }
+    .course p { color: var(--muted); font-size: 16px; }
+    .course .pill { padding: 6px 14px; border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .course.soon h3, .course.soon p { color: var(--faint); }
+    .course.soon .pill { background: transparent; border: 1px dashed var(--line-2); color: var(--faint); }
+
+    .honest { max-width: 860px; margin: 18px auto 0; padding: 22px 26px; border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--bg); font-size: 16px; color: var(--muted); }
+    .honest strong { color: var(--text); }
+    .mini-quote { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+
+    @media (max-width: 767px) {
+      .cards-3, .cards-2 { grid-template-columns: 1fr; }
+      .hero h1.hero-title { font-size: 40px; }
+      .course { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 12px; }
+      .course .pill { grid-column: 2; justify-self: start; }
+      .box, .quote { padding: 22px; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="topbar" id="topbar">Precio por tiempo limitado: <s>US$97</s> <b>US$47</b>, pago único</div>
 
   <header class="nav">
     <div class="wrap">
@@ -421,21 +500,19 @@
 
   <main id="top">
 
-    <!-- PORTADA -->
+    <!-- 1 · PORTADA -->
     <section class="hero" id="hero">
       <div class="wrap">
         <div class="hero-copy">
-          <span class="eyebrow js-launch-label">Lanzamiento: hasta el 25 de diciembre</span>
-          <h1 class="hero-brand">
-            <img src="assets/img/adaia/adaia-wordmark.png" alt="ADAIA" width="1181" height="285" />
-            <span class="hero-tagline">Academia digital de avatares<br /> con inteligencia artificial</span>
-          </h1>
-          <p class="hero-claim"><span>IA que parece real.</span> <em>Sin suscripciones caras.</em></p>
-          <p class="hero-sub">Creá tu propio influencer o avatar hiperrealista y generá imágenes y videos de calidad con herramientas estúpidamente baratas. Sin experiencia previa.</p>
+          <span class="eyebrow">Para creadores, marcas y emprendedores</span>
+          <h1 class="hero-title"><span>Contenido que parece real.</span> <em>Sin grabarte.</em></h1>
+          <p class="hero-sub">Aprendé a crear tu propio influencer o avatar con IA y a producir sus fotos y videos, paso a paso.</p>
+          <ul class="ticks"><li><i class="ph ph-check-circle" aria-hidden="true"></i> <span>Un avatar hiperrealista, siempre con la misma cara</span></li><li><i class="ph ph-check-circle" aria-hidden="true"></i> <span>Sin suscripciones caras</span></li><li><i class="ph ph-check-circle" aria-hidden="true"></i> <span>Desde cero, aunque nunca hayas usado IA</span></li></ul>
           <div class="hero-ctas">
-            <a class="btn btn-primary js-to-price" href="#precio"><span>Acceder ahora</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-primary js-to-price" href="#precio"><span>Quiero crear mi avatar</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
             <a class="btn btn-ghost" href="#ejemplos"><i class="ph ph-play" aria-hidden="true"></i> Ver ejemplos</a>
           </div>
+          <div class="trust"><span><i class="ph ph-check"></i> Pago único de <span class="js-price">US$47</span></span><span><i class="ph ph-check"></i> Acceso de por vida</span><span><span class="stars">★★★★★</span> “Fácil de entender” · Delfii</span></div>
         </div>
         <div class="hero-visual">
           <img src="assets/img/adaia/hero-influencer.jpg" alt="Influencer creada con IA, con anteojos naranjas y remera negra de ADAIA" width="874" height="634" />
@@ -443,15 +520,14 @@
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true"><div><span>Hecho con IA</span><span>✦</span><span>Sin cámara</span><span>✦</span><span>Sin rodajes</span><span>✦</span><span>Sin suscripciones caras</span><span>✦</span><span>Tu propio avatar</span><span>✦</span><span>Hecho con IA</span><span>✦</span><span>Sin cámara</span><span>✦</span><span>Sin rodajes</span><span>✦</span><span>Sin suscripciones caras</span><span>✦</span><span>Tu propio avatar</span><span>✦</span></div><div><span>Hecho con IA</span><span>✦</span><span>Sin cámara</span><span>✦</span><span>Sin rodajes</span><span>✦</span><span>Sin suscripciones caras</span><span>✦</span><span>Tu propio avatar</span><span>✦</span><span>Hecho con IA</span><span>✦</span><span>Sin cámara</span><span>✦</span><span>Sin rodajes</span><span>✦</span><span>Sin suscripciones caras</span><span>✦</span><span>Tu propio avatar</span><span>✦</span></div></div>
 
-    <!-- EJEMPLOS -->
+    <!-- 2 · PRUEBA -->
     <section id="ejemplos">
       <div class="wrap">
-        <div class="gallery-head">
-          <div class="sec-head reveal">
-            <h2 class="sec-title">Así se ve lo que vas a crear</h2>
-            <p class="lead">Influencers y avatares hiperrealistas en 9:16, listos para redes. Todo hecho con IA y herramientas baratísimas.</p>
-          </div>
+        <div class="sec-head reveal">
+          <h2 class="sec-title">Todo esto está hecho con IA.</h2>
+          <p class="lead">Dale play con sonido y fijate en la piel, la voz y los gestos.</p>
         </div>
         <div class="gallery" aria-label="Galería de ejemplos">
           <figure class="reveal" style="--i:0"><div class="media v916"><video src="media/ejemplo-1.mp4" poster="media/posters/ejemplo-1.jpg" playsinline preload="metadata" data-manual aria-label="Ejemplo 1 de video hecho con IA"></video><button class="play-btn" type="button" aria-label="Reproducir el ejemplo 1 con sonido"><i class="ph-fill ph-play" aria-hidden="true"></i></button><div class="ph"><i class="ph ph-film-strip"></i><code>media/ejemplo-1.mp4</code></div></div><figcaption>Ejemplo 1</figcaption></figure>
@@ -462,68 +538,25 @@
       </div>
     </section>
 
-    <!-- MANIFIESTO -->
+    <!-- 3 · PROBLEMA -->
     <section class="manifesto">
       <div class="wrap">
-        <p class="question reveal">¿Sabías que no necesitás pagar suscripciones caras para crear contenido profesional con IA?</p>
-        <blockquote class="reveal">Pagar más no te da mejor contenido. <span>Saber qué usar, sí.</span></blockquote>
-        <div class="cols">
-          <p class="reveal"><strong>ADAIA nació para eso.</strong> Para que crees tu propio influencer o avatar hiperrealista y generes imágenes y videos de calidad, sin suscripciones caras.</p>
-          <p class="reveal" style="--i:1"><strong>No usamos Higgsfield, Magnific, OpenArt ni HeyGen.</strong> Trabajamos con herramientas estúpidamente baratas que dan resultados de calidad profesional.</p>
+        <h2 class="sec-title reveal">Las redes te piden contenido todos los días. <span>Vos no das abasto.</span></h2>
+        <div class="cards-3">
+          <article class="box reveal"><h3>Grabarte siempre vos</h3><p>Luz, tomas, vergüenza. Y cuando terminás un video, ya hace falta otro.</p></article>
+          <article class="box reveal" style="--i:1"><h3>Sumar suscripciones</h3><p>Higgsfield, Magnific, OpenArt, HeyGen. Una cuota por mes en cada una, las uses o no.</p></article>
+          <article class="box reveal" style="--i:2"><h3>Probar prompts al azar</h3><p>Te sale una cara distinta en cada imagen y se nota que es IA.</p></article>
         </div>
+        <p class="punch reveal">Pagar más no te da mejor contenido. Saber qué usar y cómo pedirlo, sí.</p>
       </div>
     </section>
 
-    <!-- QUÉ HAY ADENTRO -->
-    <section id="adentro">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <h2 class="sec-title">¿Qué hay adentro?</h2>
-          <p class="lead">Todo lo que necesitás para crear con IA desde cero, sin experiencia previa.</p>
-        </div>
-        <div class="bento">
-          <article class="cell has-media a-avatar reveal">
-            <div class="media"><img src="media/adentro-avatar.jpg" alt="Avatar hiperrealista creado con IA, con su hoja de personaje" loading="lazy" /><div class="ph"><i class="ph ph-image"></i><code>media/adentro-avatar.jpg</code></div></div>
-            <div class="cap"><h3>Tu propio influencer o avatar</h3><p>Hiperrealista y consistente en todas tus fotos y videos.</p></div>
-          </article>
-          <article class="cell a-prompts reveal" style="--i:1">
-            <i class="ph ph-sparkle ico" aria-hidden="true"></i>
-            <h3>Prompts que sí funcionan</h3>
-            <p>Prompts probados para lograr resultados hiperrealistas, listos para usar y adaptar.</p>
-          </article>
-          <article class="cell has-media a-video reveal" style="--i:2">
-            <div class="media"><video src="media/adentro-video.mp4" poster="media/posters/adentro-video.jpg" muted loop playsinline preload="metadata" aria-label="Video hecho con IA"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/adentro-video.mp4</code></div></div>
-            <div class="cap"><h3>Imágenes y videos con IA</h3><p>Generación de calidad, del primer prompt al video final.</p></div>
-          </article>
-          <article class="cell a-real reveal" style="--i:3">
-            <i class="ph ph-scan-smiley ico" aria-hidden="true"></i>
-            <h3>Realismo que no se nota</h3>
-            <p>Piel, luz y detalles para que tu avatar parezca una persona real.</p>
-          </article>
-          <article class="cell a-tools reveal" style="--i:4">
-            <i class="ph ph-toolbox ico" aria-hidden="true"></i>
-            <h3>Herramientas estúpidamente baratas</h3>
-            <p>Rinden como las caras, por una fracción del precio.</p>
-          </article>
-          <article class="cell has-media a-boveda reveal" style="--i:5">
-            <div class="media"><img src="media/adentro-boveda.jpg" alt="La Bóveda de Recursos y Apps" loading="lazy" /><div class="ph"><i class="ph ph-image"></i><code>media/adentro-boveda.jpg</code></div></div>
-            <div class="cap"><h3>La Bóveda de Recursos y Apps</h3><p>Recursos y apps reunidos en un solo lugar.</p></div>
-          </article>
-          <article class="cell tint a-ahorro reveal" style="--i:6">
-            <i class="ph ph-piggy-bank ico" aria-hidden="true"></i>
-            <h3>Ahorro en plataformas IA</h3>
-            <p>Sin Higgsfield, Magnific, OpenArt ni HeyGen. Dejá de pagar suscripciones caras.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- LA ACADEMIA POR DENTRO -->
+    <!-- 4 · QUÉ ES -->
     <section id="por-dentro">
       <div class="wrap">
         <div class="sec-head reveal">
-          <h2 class="sec-title">Así es la academia por dentro</h2>
-          <p class="lead">Contenidos y recursos en un solo lugar. Entrás y empezás a crear.</p>
+          <h2 class="sec-title">ADAIA es la academia para crear tu avatar con IA</h2>
+          <p class="lead">Los cursos y las herramientas, en un solo lugar.</p>
         </div>
         <div class="inside-grid">
           <div class="inside-main">
@@ -534,102 +567,132 @@
             <p>También desde el celular, para aprender y crear donde estés.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ES PARA VOS -->
-    <section class="fit">
-      <div class="wrap">
-        <div class="reveal">
-          <h2 class="sec-title">Es para vos si querés crear con IA en serio</h2>
-          <ul class="fit-list">
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i> Querés contenido con IA que parezca real.</li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i> Querés tu propio influencer o avatar hiperrealista para tu marca o tus redes.</li>
-            <li><i class="ph ph-check-circle" aria-hidden="true"></i> No querés pagar suscripciones caras como Higgsfield, Magnific, OpenArt o HeyGen.</li>
-          </ul>
-          <p class="fit-note"><strong>Sin experiencia previa.</strong> Se aprende haciendo, paso a paso.</p>
+        <div class="cards-2 learn">
+          <article class="box reveal"><h3>Lo que aprendés</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i> <span>Escribir prompts precisos</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Diseñar un avatar hiperrealista desde cero</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Producir sus imágenes, guiones y videos</span></li></ul></article>
+          <article class="box reveal" style="--i:1"><h3>Lo que te llevás hecho</h3><ul><li><i class="ph ph-check" aria-hidden="true"></i> <span>Hoja de personaje, para que tu avatar salga siempre igual</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Bóveda de prompts de imagen y video</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>JSON Prompt Pro, estructuras de guion y skills</span></li></ul></article>
         </div>
-        <div class="media v916 reveal" style="--i:1"><video src="media/para-vos.mp4" poster="media/posters/para-vos.jpg" muted loop playsinline preload="metadata" aria-label="Video de ejemplo"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/para-vos.mp4</code></div></div>
       </div>
     </section>
 
-    <!-- PRECIO -->
+    <!-- reseña intercalada -->
+    <aside class="quote-strip">
+      <div class="wrap reveal"><span class="stars">★★★★★</span><p>“el paso a paso para crear es increíble junto a sus apps”</p><small>Delfii, en la academia ADAIA</small></div>
+    </aside>
+
+    <!-- 5 · MÉTODO -->
+    <section id="metodo">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 class="sec-title">De la idea al video terminado, en tres pasos</h2>
+        </div>
+        <div class="cards-3">
+          <article class="box step reveal"><span class="num">PASO 1</span><h3>Definí tu personaje</h3><p>Rasgos, estilo y personalidad, bien definidos para que siempre sea la misma persona.</p><p class="incl"><b>Hoja de personaje</b>Te da la descripción lista en inglés.</p></article>
+          <article class="box step reveal" style="--i:1"><span class="num">PASO 2</span><h3>Generá sus imágenes</h3><p>Elegís un prompt, lo adaptás y ponés a tu avatar en la escena que quieras.</p><p class="incl"><b>Bóveda de prompts + JSON Prompt Pro</b>Por categoría y con su resultado de ejemplo.</p></article>
+          <article class="box step reveal" style="--i:2"><span class="num">PASO 3</span><h3>Dale voz y movimiento</h3><p>Guion, clips y montaje, hasta tener el video listo para publicar.</p><p class="incl"><b>Estructuras de guion + app de contenido</b>Gancho, desarrollo y cierre para completar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · POR QUÉ -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head reveal"><h2 class="sec-title">Más realismo. Menos gasto.</h2></div>
+        <div class="cards-2">
+          <article class="box reveal"><span class="num">01</span><h3>Sin suscripciones caras</h3><p>No usamos Higgsfield, Magnific, OpenArt ni HeyGen. Te mostramos qué usar en su lugar.</p></article>
+          <article class="box reveal" style="--i:1"><span class="num">02</span><h3>Siempre la misma cara</h3><p>Tu avatar mantiene sus rasgos de una foto a la otra y de un video al siguiente.</p></article>
+          <article class="box reveal"><span class="num">03</span><h3>No parece hecho con IA</h3><p>Piel, luz y gestos trabajados para que parezca grabado con un celular.</p></article>
+          <article class="box reveal" style="--i:1"><span class="num">04</span><h3>Pagás una vez</h3><p>Acceso de por vida a los cursos de hoy y a los que vienen.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · PROGRAMA -->
+    <section id="programa" style="background:var(--bg-2);border-block:1px solid var(--line)">
+      <div class="wrap">
+        <div class="sec-head reveal"><h2 class="sec-title">4 cursos. 31 lecciones.</h2><p class="lead">Avanzás a tu ritmo y volvés cuando quieras.</p></div>
+        <div>
+          <article class="course reveal"><span>1</span><div><h3>Empezá por acá</h3><p>El punto de partida para usar la academia.</p></div><span class="pill">1 lección</span></article>
+          <article class="course reveal"><span>2</span><div><h3>Prompting</h3><p>Cómo escribir prompts precisos y profesionales.</p></div><span class="pill">6 lecciones</span></article>
+          <article class="course reveal"><span>3</span><div><h3>Creá tu avatar de IA</h3><p>El proceso completo para diseñar un avatar hiperrealista.</p></div><span class="pill">10 lecciones</span></article>
+          <article class="course reveal"><span>4</span><div><h3>Contenido realista con IA</h3><p>Imagen, guion y video con la metodología de ADAIA.</p></div><span class="pill">14 lecciones</span></article>
+          <article class="course soon reveal"><span>+</span><div><h3>Contenido UGC con IA</h3><p>En desarrollo. Si entrás ahora, lo tenés incluido cuando salga.</p></div><span class="pill">Próximamente</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · TESTIMONIOS -->
+    <section id="opiniones">
+      <div class="wrap">
+        <div class="sec-head reveal"><h2 class="sec-title">Lo que dicen los que ya entraron</h2></div>
+        <div class="cards-2">
+          <blockquote class="quote reveal"><p>“Es buenisimo! Fácil de entender, la toería necesaria y el paso a paso para crear es increíble junto a sus apps. Ameee 🤍”</p><span class="who"><span class="stars">★★★★★</span> Delfii</span></blockquote>
+          <blockquote class="quote reveal" style="--i:1"><p>“me encanta los cursos y que encima te ayuden a generarlo desde el lado economico y practico. y ansioso de esperar las nuevas actualizacions, grascias.”</p><span class="who"><span class="stars">★★★★★</span> cristian</span></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · PRECIO -->
     <section class="pricing" id="precio">
       <div class="wrap">
         <div class="price-card reveal" id="price-card">
           <div class="price-main">
-            <span class="eyebrow js-launch-label">Precio de lanzamiento</span>
+            <span class="eyebrow">Precio por tiempo limitado</span>
             <h2>Acceso de por vida a ADAIA</h2>
             <div class="price-row">
               <span class="price-old">US$<span class="js-old">97</span></span>
               <span class="price-now"><small>US$</small><span class="js-now">47</span></span>
             </div>
-            <p class="price-meta">Pago único. Sin suscripciones ni cuotas mensuales.</p>
-            <div class="price-note">
-              <i class="ph ph-hourglass-medium" aria-hidden="true"></i>
-              <p><strong>Estamos desarrollando el curso de contenido UGC.</strong> Si entrás ahora, tenés todos los cursos incluidos de por vida, también el de UGC cuando salga. Cuando se lance, ADAIA aumenta su valor.</p>
-            </div>
-            <div class="countdown" role="timer" aria-live="off">
-              <i class="ph ph-timer" aria-hidden="true"></i>
-              <span>Hasta el 25 de diciembre. Termina en</span>
-              <b class="js-timer">--:--:--</b>
-            </div>
+            <p class="price-meta">Pago único. Sin cuotas mensuales.</p>
             <a class="btn btn-primary js-checkout" href="#precio"><span>Entrar por <span class="js-price">US$47</span></span></a>
-            <p class="price-meta js-after">Después del lanzamiento vuelve a US$97.</p>
+            <div class="trust"><span><i class="ph ph-lock-simple"></i> Pago seguro con Whop</span><span><i class="ph ph-infinity"></i> Acceso de por vida</span></div>
+            <p class="mini-quote"><span class="stars">★★★★★</span> “me encanta los cursos” · cristian</p>
           </div>
           <div class="price-incl">
-            <h3>Incluye</h3>
-            <ul>
-              <li><i class="ph ph-sparkle" aria-hidden="true"></i> Prompts que sí funcionan</li>
-              <li><i class="ph ph-user-focus" aria-hidden="true"></i> Tu propio influencer o avatar</li>
-              <li><i class="ph ph-film-strip" aria-hidden="true"></i> Imágenes y videos con IA</li>
-              <li><i class="ph ph-scan-smiley" aria-hidden="true"></i> Realismo que no se nota</li>
-              <li><i class="ph ph-toolbox" aria-hidden="true"></i> Herramientas estúpidamente baratas</li>
-              <li><i class="ph ph-piggy-bank" aria-hidden="true"></i> Ahorro en plataformas IA</li>
-              <li><i class="ph ph-vault" aria-hidden="true"></i> La Bóveda de Recursos y Apps</li>
-              <li><i class="ph ph-hourglass-medium" aria-hidden="true"></i> Curso de contenido UGC, cuando salga</li>
-            </ul>
+            <h3>Todo esto por <span class="js-price">US$47</span></h3>
+            <ul><li><i class="ph ph-check" aria-hidden="true"></i> <span>4 cursos, 31 lecciones</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Hoja de personaje</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Bóveda de prompts de imagen y video</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>JSON Prompt Pro</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>App de contenido para redes</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Estructuras de guion</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Skills de ADAIA</span></li><li><i class="ph ph-check" aria-hidden="true"></i> <span>Curso de contenido UGC, cuando salga</span></li></ul>
           </div>
         </div>
+        <div class="honest reveal"><strong>Lo que necesitás aparte, sin letra chica:</strong> saldo en las herramientas de IA para generar tus imágenes y videos. El costo depende de cuánto generes.</div>
       </div>
     </section>
 
-    <!-- PREGUNTAS -->
-    <section class="faq">
+    <!-- 10 · PARA QUIÉN -->
+    <section class="fit">
       <div class="wrap">
-        <h2 class="sec-title reveal">Preguntas frecuentes</h2>
+        <div class="reveal">
+          <h2 class="sec-title">Es para vos si…</h2>
+          <ul class="fit-list"><li><i class="ph ph-check-circle" aria-hidden="true"></i> <span>Querés publicar seguido sin aparecer en cámara.</span></li><li><i class="ph ph-check-circle" aria-hidden="true"></i> <span>Tenés una marca y necesitás una cara para mostrarla.</span></li><li><i class="ph ph-check-circle" aria-hidden="true"></i> <span>Querés crear un influencer con IA desde cero.</span></li></ul>
+          <p class="fit-note"><strong>No es para vos</strong> si buscás un botón que haga todo solo. Acá se aprende haciendo, paso a paso.</p>
+        </div>
+        <div class="media v916 reveal" style="--i:1"><video src="media/para-vos.mp4" poster="media/posters/para-vos.jpg" muted loop playsinline preload="metadata" aria-label="Video de ejemplo"></video><div class="ph"><i class="ph ph-film-strip"></i><code>media/para-vos.mp4</code></div></div>
+      </div>
+    </section>
+
+    <!-- 11 · OBJECIONES -->
+    <section class="faq" style="padding-top:0">
+      <div class="wrap">
+        <div>
+          <h2 class="sec-title reveal">“Sí, pero…”</h2>
+        </div>
         <div class="faq-list">
-          <details class="reveal">
-            <summary>¿Necesito experiencia previa? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>No. Se aprende haciendo, paso a paso.</p>
-          </details>
-          <details class="reveal" style="--i:1">
-            <summary>¿Tengo que pagar suscripciones caras de IA? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>No. En ADAIA no usamos Higgsfield, Magnific, OpenArt ni HeyGen: trabajamos con herramientas estúpidamente baratas que dan resultados de calidad.</p>
-          </details>
-          <details class="reveal" style="--i:2">
-            <summary>¿El pago es mensual? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>No. Es un pago único con acceso de por vida.</p>
-          </details>
-          <details class="reveal" style="--i:3">
-            <summary>¿Qué voy a poder crear? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Tu propio influencer o avatar hiperrealista, e imágenes y videos con IA de calidad, listos para tus redes.</p>
-          </details>
-          <details class="reveal" style="--i:4">
-            <summary>¿Qué pasa con el curso de contenido UGC? <i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Lo estamos desarrollando. Si entrás ahora, lo vas a tener incluido sin pagar de más, junto con todos los cursos de ADAIA y de por vida. Cuando salga, el valor de la academia va a aumentar.</p>
-          </details>
+          <details class="reveal" open><summary>“No sé nada de IA.” <i class="ph ph-plus" aria-hidden="true"></i></summary><p>Empezás desde cero. El primer curso te ubica y el segundo te enseña a escribir prompts antes de crear tu avatar.</p></details>
+          <details class="reveal"><summary>“¿Cuánto voy a gastar aparte?” <i class="ph ph-plus" aria-hidden="true"></i></summary><p>Solo lo que generes en las herramientas de IA. Cuanto más produzcas, más saldo vas a usar.</p></details>
+          <details class="reveal"><summary>“No quiero salir en cámara.” <i class="ph ph-plus" aria-hidden="true"></i></summary><p>No hace falta. La cara la pone tu avatar.</p></details>
+          <details class="reveal"><summary>“Se va a notar que es IA.” <i class="ph ph-plus" aria-hidden="true"></i></summary><p>Mirá los cuatro ejemplos de arriba. Buena parte del curso trata justo de eso: piel, luz y gestos.</p></details>
+          <details class="reveal"><summary>“La IA cambia todos los meses.” <i class="ph ph-plus" aria-hidden="true"></i></summary><p>Por eso el acceso es de por vida e incluye los cursos que se vayan sumando.</p></details>
+          <details class="reveal"><summary>“¿Cómo entro después de pagar?” <i class="ph ph-plus" aria-hidden="true"></i></summary><p>Entrás a la academia desde adaia.ailencatriel.com, en la computadora o en el celular.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- CIERRE -->
-    <section class="closing">
+    <!-- 12 · CIERRE -->
+    <section class="closing" style="border-top:1px solid var(--line)">
       <div class="wrap">
         <img class="closing-mark reveal" src="assets/img/adaia/adaia-isotipo.png" alt="" width="200" height="200" />
-        <h2 class="reveal">Basta de suscripciones caras.</h2>
-        <p class="reveal" style="--i:1">Creá un influencer o avatar que parezca real, con herramientas baratísimas.</p>
-        <a class="btn btn-primary js-to-price reveal" style="--i:2" href="#precio"><span>Acceder ahora</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <h2 class="reveal">Tu próximo video no te necesita a vos.</h2>
+        <p class="reveal" style="--i:1">Creá tu avatar una vez y ponelo a trabajar.</p>
+        <a class="btn btn-primary js-to-price reveal" style="--i:2" href="#precio"><span>Quiero crear mi avatar</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
     </section>
   </main>
@@ -684,9 +747,9 @@
       whopPlan: 'plan_H4BFnPDmv7u5q',
       precioNormal: 97,
       precioLanzamiento: 47,
-      // Fin del precio de lanzamiento (fecha y hora con zona horaria). Pasada esta hora, la página muestra US$97
-      // y oculta la cuenta regresiva. Cambiala a la fecha real del lanzamiento.
-      finLanzamiento: '2026-12-25T23:59:59-03:00',
+      // Fin del precio de lanzamiento, con zona horaria (ej.: '2027-01-15T23:59:59-03:00').
+      // Pasada esa hora la página muestra US$97. Vacío = la oferta sigue sin fecha de cierre.
+      finLanzamiento: '',
     };
     /* ============================================================= */
 
@@ -694,7 +757,7 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Precio y cuenta regresiva (honesta: cuando termina el lanzamiento, se muestra el precio normal).
-    const end = new Date(CONFIG.finLanzamiento).getTime();
+    const end = CONFIG.finLanzamiento ? new Date(CONFIG.finLanzamiento).getTime() : Infinity;
     const pad = (n) => String(n).padStart(2, '0');
     function applyPrice() {
       const live = Date.now() < end;
@@ -704,6 +767,7 @@
       $$('.js-old').forEach((el) => { el.textContent = CONFIG.precioNormal; });
       document.getElementById('price-card').classList.toggle('is-ended', !live);
       document.getElementById('checkout').classList.toggle('is-ended', !live);
+      document.getElementById('topbar').hidden = !live;
       $$('.js-after').forEach((el) => { el.hidden = !live; });
       $$('.js-launch-label').forEach((el, i) => { el.textContent = live ? (i === 0 ? 'Lanzamiento: hasta el 25 de diciembre' : 'Precio de lanzamiento') : (i === 0 ? 'Academia digital de avatares con IA' : 'Acceso de por vida'); });
       return live;
