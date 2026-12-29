@@ -546,14 +546,19 @@ footer {
     }
 }
 
-.location {
+.for-ai {
     margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    color: var(--color-text-muted);
     font-weight: 600;
+}
+
+.for-ai a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.for-ai a:hover {
+    color: var(--color-text);
 }
 
 .fade-in {
